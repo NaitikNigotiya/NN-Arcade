@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NN Arcade | Secure Login</title>
+  <!-- SEO & Styling Meta -->
+  <meta name="description" content="Enter NN Arcade - Play high-fidelity mini-games, complete daily missions, maintain streaks, and rise on the global leaderboards.">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .auth-bg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: radial-gradient(circle at center, #131326 0%, var(--color-bg-primary) 100%);
+      padding: 24px;
+    }
+    
+    .auth-wrapper {
+      width: 100%;
+      max-width: 440px;
+      animation: fadeInUp var(--transition-slow) forwards;
+    }
+
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .auth-logo h1 {
+      font-size: 2.2rem;
+      color: var(--color-text-primary);
+      text-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+    }
+
+    .auth-logo h1 span {
+      color: var(--color-accent-secondary);
+      text-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 24px;
+      background-color: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      padding: 4px;
+      border-radius: var(--radius-md);
+    }
+
+    .auth-tab-btn {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      color: var(--color-text-secondary);
+      transition: all var(--transition-fast);
+      text-align: center;
+    }
+
+    .auth-tab-btn.active {
+      background-color: var(--color-bg-secondary);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .auth-form-panel {
+      display: none;
+    }
+
+    .auth-form-panel.active {
+      display: block;
+    }
+
+    .google-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 24px 0;
+      color: var(--color-text-muted);
+      font-size: 0.8rem;
+    }
+
+    .google-divider::before, .google-divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .google-divider:not(:empty)::before {
+      margin-right: 16px;
+    }
+
+    .google-divider:not(:empty)::after {
+      margin-left: 16px;
+    }
+  </style>
+</head>
+<body class="auth-bg">
+
+  <div class="auth-wrapper">
+    <div class="auth-logo">
+      <h1>NN <span>ARCADE</span></h1>
+      <p style="color: var(--color-text-secondary); font-size: 0.85rem; margin-top: 6px;">Secure Serverless Gaming Platform</p>
+    </div>
+
+    <div class="card" style="padding: 32px;">
+      <!-- Toggle Tabs -->
+      <div class="auth-tabs">
+        <button id="tab-login-btn" class="auth-tab-btn active">LOGIN</button>
+        <button id="tab-signup-btn" class="auth-tab-btn">REGISTER</button>
+      </div>
+
+      <!-- Login Form Panel -->
+      <div id="login-panel" class="auth-form-panel active">
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-email">EMAIL ADDRESS</label>
+            <input class="form-input" type="email" id="login-email" required placeholder="name@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">PASSWORD</label>
+            <input class="form-input" type="password" id="login-password" required placeholder="••••••••">
+          </div>
+          <button class="btn btn-primary" type="submit" style="width: 100%; margin-top: 10px;">
+            ENTER THE ARCADE
+          </button>
+        </form>
+      </div>
+
+      <!-- Signup Form Panel -->
+      <div id="signup-panel" class="auth-form-panel">
+        <form id="signup-form">
+          <div class="form-group">
+            <label class="form-label" for="signup-username">CHOOSE USERNAME</label>
+            <input class="form-input" type="text" id="signup-username" required minlength="3" placeholder="GamerPro">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signup-email">EMAIL ADDRESS</label>
+            <input class="form-input" type="email" id="signup-email" required placeholder="name@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signup-password">PASSWORD</label>
+            <input class="form-input" type="password" id="signup-password" required minlength="6" placeholder="Min. 6 characters">
+          </div>
+          <button class="btn btn-primary" type="submit" style="width: 100%; margin-top: 10px;">
+            CREATE ARCADE ACCOUNT
+          </button>
+        </form>
+      </div>
+
+      <!-- Google Sign In Button -->
+      <div class="google-divider">OR CONTINUE WITH</div>
+      
+      <button id="google-login-btn" class="btn btn-secondary" style="width: 100%;">
+        <span style="font-size: 1.1rem; margin-right: 4px;">🌐</span> CONTINUE WITH GOOGLE
+      </button>
+    </div>
+  </div>
+
+  <!-- Bootstrapping Auth Logic Modules -->
+  <script type="module">
+    import { initAuthGuard, loginWithEmail, registerWithEmail, loginWithGoogle } from "./js/auth.js";
+    
+    // Check initial auth state
+    initAuthGuard();
+
+    // Tab Switch toggles
+    const tabLogin = document.getElementById("tab-login-btn");
+    const tabSignup = document.getElementById("tab-signup-btn");
+    const panelLogin = document.getElementById("login-panel");
+    const panelSignup = document.getElementById("signup-panel");
+
+    tabLogin.addEventListener("click", () => {
+      tabLogin.classList.add("active");
+      tabSignup.classList.remove("active");
+      panelLogin.classList.add("active");
+      panelSignup.classList.remove("active");
+    });
+
+    tabSignup.addEventListener("click", () => {
+      tabSignup.classList.add("active");
+      tabLogin.classList.remove("active");
+      panelSignup.classList.add("active");
+      panelLogin.classList.remove("active");
+    });
+
+    // Login Form Submission
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value;
+      const pass = document.getElementById("login-password").value;
+      const submitBtn = e.target.querySelector("button[type='submit']");
+
+      try {
+        submitBtn.disabled = true;
+        submitBtn.innerText = "AUTHENTICATING...";
+        await loginWithEmail(email, pass);
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "ENTER THE ARCADE";
+      }
+    });
+
+    // Signup Form Submission
+    document.getElementById("signup-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("signup-username").value;
+      const email = document.getElementById("signup-email").value;
+      const pass = document.getElementById("signup-password").value;
+      const submitBtn = e.target.querySelector("button[type='submit']");
+
+      try {
+        submitBtn.disabled = true;
+        submitBtn.innerText = "CREATING ACCOUNT...";
+        await registerWithEmail(email, pass, username);
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "CREATE ARCADE ACCOUNT";
+      }
+    });
+
+    // Google Sign-In click
+    document.getElementById("google-login-btn").addEventListener("click", async () => {
+      await loginWithGoogle();
+    });
+  </script>
+
+</body>
+</html>

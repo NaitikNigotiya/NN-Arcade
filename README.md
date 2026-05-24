@@ -1,112 +1,85 @@
-# NessGames Arcade Hub
+# NN Arcade — Serverless Mini-Games Hub
+**Stack: Plain HTML / CSS / JS (ES Modules) → Vercel | Firebase Auth + Firestore + Cloud Functions**
 
-A full-stack mini-games arcade platform with 3 playable games, user accounts, leaderboards, and reward systems.
+A high-fidelity, high-aesthetic web-based mini-games gaming platform featuring casual games, secure reward systems, daily logins, streak bonuses, real-time leaderboards, and user customize portals. 
 
-## 🎮 Features
+This repository has been fully modernized into a **zero-maintenance, zero-cost, and automatically scaling serverless architecture** utilizing:
+- **Vercel** for lightning-fast edge static content delivery.
+- **Firebase Auth** for secure Email/Password and Google OAuth credentials.
+- **Cloud Firestore** for real-time document listener synchronization.
+- **Firebase Cloud Functions** for secure, server-side anti-cheat logic and transactional reward mutations.
 
-- **3 Playable Games**: Tic Tac Toe, Snake, Memory Cards
-- **6 Locked Games**: Unlock with coins or leveling up
-- **JWT Authentication**: Email/password + simulated phone OTP
-- **Reward System**: Daily login bonus, spin wheel, daily missions
-- **Leaderboards**: Global (coins) + per-game (high scores)
-- **Anti-Cheat**: Score caps, time validation, rate limiting
-- **XP & Levels**: Linear progression with level-up bonuses
-- **Profile System**: Avatar selection, stats tracking, favorite game
+---
 
-## 🚀 How to Run
+## 🎮 Playable Games List
 
-### Prerequisites
-- **Java 17+** (JDK)
-- No database setup needed (uses H2 in-memory)
+Each game in `public/js/games/` is written in standard canvas or custom ES Module format:
+1.  **Snake** (`snake.js`): Control eating apples, grow body trailing lines, dodge tail and walls.
+2.  **Tic Tac Toe** (`tictactoe.js`): Tactically defeat the smart AI.
+3.  **Memory Cards** (`memory.js`): Flip cards, match emoji pairs.
+4.  **Flappy Bird** (`flappybird.js`): Physics-based gravity-flapping obstacle dodger.
+5.  **Endless Runner** (`endlessrunner.js`): Double jump over incoming obstacles at progressive speed settings.
+6.  **Car Dodger** (`cardodger.js`): Steer left/right avoiding incoming traffic.
+7.  **Racing Game** (`racing.js`): Speed-trial curved track keeping vehicle on roads.
+8.  **Drawing Game** (`drawing.js`): Sketch speed tracing accuracy evaluator.
 
-### Steps
+---
 
-1. **Navigate to the backend directory:**
-   ```bash
-   cd backend
-   ```
-
-2. **Run with Maven Wrapper:**
-   ```bash
-   # On Windows:
-   mvnw.cmd spring-boot:run
-
-   # On Mac/Linux:
-   ./mvnw spring-boot:run
-   ```
-
-   Or if you have Maven installed:
-   ```bash
-   mvn spring-boot:run
-   ```
-
-3. **Open in browser:**
-   ```
-   http://localhost:8080
-   ```
-
-4. **Create an account** and start playing!
-
-## 📁 Project Structure
+## 📁 Repository Structure
 
 ```
-nessgames/
-├── backend/
-│   ├── pom.xml
-│   └── src/main/
-│       ├── java/com/nessgames/arcade/
-│       │   ├── ArcadeApplication.java
-│       │   ├── config/          # Security, CORS, data seeder
-│       │   ├── controller/      # REST API endpoints
-│       │   ├── dto/             # Request/response objects
-│       │   ├── model/           # JPA entities
-│       │   ├── repository/      # Data access
-│       │   ├── security/        # JWT auth filter
-│       │   └── service/         # Business logic
-│       └── resources/
-│           ├── application.properties
-│           └── static/          # Frontend SPA
-│               ├── index.html
-│               ├── css/
-│               └── js/
-│                   ├── app.js       # SPA Router
-│                   ├── api.js       # API client
-│                   ├── pages/       # Page modules
-│                   └── games/       # Game modules
+nn-arcade/
+│
+├── public/                        ← Frontend served by Vercel
+│   ├── index.html                 ← Auth entry (Email/Password & Google)
+│   ├── dashboard.html             ← Main hub (Missions, coins, xp, calendar claims)
+│   ├── game.html                  ← Full-screen canvas context frame
+│   ├── leaderboard.html           ← Pedestals podium and rankings
+│   ├── profile.html               ← customizable picker and session history
+│   │
+│   ├── css/                       /* HSL neon dark-themed styles */
+│   │   ├── base.css, components.css, dashboard.css, game.css, leaderboard.css
+│   │
+│   └── js/                        /* Module handlers and native scripts */
+│       ├── firebase-config.js, auth.js, dashboard.js, game-runner.js, ui.js, leaderboard.js, profile.js
+│       └── games/                 /* 8 Game canvas engines */
+│
+├── functions/                     ← Cloud Functions (Node.js 18)
+│   ├── package.json               /* Functions dependency declarations */
+│   └── index.js                   /* Score submissions, daily claims, resets, triggers */
+│
+├── firestore.rules                ← Bulletproof Firestore Security Rules
+├── firestore.indexes.json         ← Composite indices for logs queries
+├── firebase.json                  ← CLI configuration mapping firestore & functions
+└── vercel.json                    ← Vercel Friendly URL routing maps
 ```
 
-## 🔌 API Endpoints
+---
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/auth/signup` | Register account |
-| POST | `/api/auth/login` | Email/password login |
-| POST | `/api/auth/login/phone` | Phone OTP login |
-| GET | `/api/games` | List all games |
-| POST | `/api/games/unlock/{id}` | Unlock a game |
-| POST | `/api/games/session/start` | Start game session |
-| POST | `/api/games/session/end` | End session + submit score |
-| GET | `/api/leaderboard/global` | Global top 10 |
-| GET | `/api/leaderboard/{gameId}` | Per-game top 10 |
-| GET | `/api/user/profile` | User profile |
-| PUT | `/api/user/profile` | Update profile |
-| GET | `/api/user/stats` | User statistics |
-| GET | `/api/user/notifications` | Notification flags |
-| POST | `/api/rewards/daily` | Claim daily bonus |
-| POST | `/api/rewards/spin` | Spin wheel |
-| GET | `/api/rewards/missions` | Today's missions |
+## ⚡ Quick Start & Verification
 
-## 🎯 Game Rules
+### 1. Local Emulator Development (Offline testing)
+We have configured full **Local Emulator support** inside `public/js/firebase-config.js` and `firebase.json`. 
 
-- **Tic Tac Toe**: Beat the AI, earn up to 100 points
-- **Snake**: Eat food, avoid walls/yourself, 10 points per food
-- **Memory Cards**: Match all pairs, score based on speed & moves
+When running on `localhost`, the frontend automatically redirects all Auth, Firestore, and Cloud Functions triggers to your local emulator instead of production!
 
-## 💰 Economy
+1.  Ensure you have the Firebase CLI:
+    ```bash
+    npm install -g firebase-tools
+    ```
+2.  Start the Local Emulator Suite from the root directory:
+    ```bash
+    firebase emulators:start
+    ```
+3.  Launch a simple web server in the `public/` directory in a separate terminal:
+    ```bash
+    npx http-server public
+    ```
+4.  Open the local address (e.g., `http://localhost:8080`) in your browser.
 
-- Win: +20 coins, +30 XP
-- Lose: +5 coins, +10 XP
-- Daily login: +50 coins
-- Level up: +50 coin bonus
-- Missions: 75-150 coins
-- Spin wheel: 0-100 coins
+### 2. Vercel Cloud Deployment
+1.  Push your code to a GitHub repository.
+2.  Import the repository into Vercel.
+3.  Set the **Root Directory** to `public/` (leave the build command empty).
+4.  Copy your live Firebase credentials into the `public/js/firebase-config.js` file (Option A in settings).
+5.  Deploy!

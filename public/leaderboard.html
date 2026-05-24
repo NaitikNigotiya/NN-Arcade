@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NN Arcade | Global Rankings</title>
+  <meta name="description" content="Check the global leaderboards, view the top 20 players, and see your rank standing in the NN Arcade community.">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/leaderboard.css">
+</head>
+<body class="app-container">
+
+  <!-- Stick Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-brand">NN <span>ARCADE</span></div>
+    
+    <nav class="nav-links">
+      <a href="dashboard.html" class="nav-link">🎮 GAMES</a>
+      <a href="leaderboard.html" class="nav-link active">🏆 RANKINGS</a>
+      <a href="profile.html" class="nav-link">👤 PROFILE</a>
+    </nav>
+
+    <div class="nav-stats">
+      <!-- Flame Streak display -->
+      <div class="nav-streak">
+        <span>🔥</span> <strong id="nav-streak-val">0</strong>
+      </div>
+      <!-- Gold coin display -->
+      <div class="nav-coins">
+        <span>🪙</span> <span id="nav-coins-val">0</span>
+      </div>
+      <!-- User profile badge -->
+      <div class="nav-user">
+        <div id="nav-avatar" class="nav-avatar-emoji">🦊</div>
+        <div class="nav-user-info">
+          <span id="nav-username" class="nav-username">Player</span>
+          <span id="nav-level" class="nav-level">LVL 1</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Leaderboard Content Section -->
+  <main class="leaderboard-layout fade-in">
+    
+    <!-- Title Section -->
+    <div class="leaderboard-header">
+      <h2>🏆 GLOBAL RANKINGS</h2>
+      <p>Compete with players worldwide. Earn coins to scale the throne!</p>
+    </div>
+
+    <!-- Pedestal display (Top 3 Visual Podiums) -->
+    <div id="pedestal-wrapper" class="pedestal-container">
+      <!-- Pedestals generated dynamically in leaderboard.js -->
+    </div>
+
+    <!-- Tabular neon list for Top 20 rankings -->
+    <div class="rankings-table-container">
+      <table class="rankings-table">
+        <thead>
+          <tr>
+            <th style="width: 100px;">RANK</th>
+            <th>PLAYER</th>
+            <th style="width: 180px;">LEVEL</th>
+            <th style="width: 200px; text-align: right; padding-right:24px;">COINS</th>
+          </tr>
+        </thead>
+        <tbody id="rankings-tbody">
+          <!-- Dynamically populated via leaderboard.js -->
+          <tr>
+            <td colspan="4" style="text-align: center; color: var(--color-text-muted); padding: 32px;">
+              Syncing standings ledger...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- User Standing Summary Footer Card -->
+    <div id="footer-rank-card" class="leaderboard-footer-stats">
+      <div class="footer-stats-info">
+        <div id="footer-rank-val" class="footer-stats-rank">#---</div>
+        <div>
+          <div class="footer-stats-lbl">YOUR GENERAL STANDING</div>
+          <div style="font-size: 0.8rem; color: var(--color-text-secondary);">Keep earning coins to rise!</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:32px; align-items:center;">
+        <div>
+          <div class="footer-stats-lbl">COINS BALANCE</div>
+          <div id="footer-coins-val" class="footer-stats-val" style="color:var(--color-accent-gold);">🪙 0</div>
+        </div>
+        <div>
+          <div class="footer-stats-lbl">EXPERIENCE LEVEL</div>
+          <div id="footer-level-val" class="footer-stats-val" style="color:var(--color-accent-secondary);">Level 1</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script type="module" src="js/leaderboard.js"></script>
+
+</body>
+</html>

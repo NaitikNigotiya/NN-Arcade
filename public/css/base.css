@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;600;700;900&display=swap');
+
+:root {
+  /* Color Palette (Dark Gaming Theme) */
+  --color-bg-primary: #0a0a0f;          /* Deep dark void background */
+  --color-bg-secondary: #10101d;        /* Dark panel / card backgrounds */
+  --color-bg-tertiary: #16162a;         /* Elevated cards and popups */
+  
+  --color-accent-primary: #8b5cf6;      /* Vibrant violet - primary */
+  --color-accent-primary-glow: rgba(139, 92, 246, 0.3);
+  --color-accent-secondary: #06b6d4;    /* Electric cyan - secondary */
+  --color-accent-secondary-glow: rgba(6, 182, 212, 0.3);
+  
+  --color-accent-gold: #f59e0b;         /* Amber / Gold - coins, rewards */
+  --color-accent-gold-glow: rgba(245, 158, 11, 0.25);
+  
+  --color-accent-xp: #10b981;           /* Emerald - success, XP */
+  --color-accent-xp-glow: rgba(16, 185, 129, 0.2);
+  
+  --color-accent-danger: #ef4444;       /* Ruby red - alerts, low values */
+  
+  --color-text-primary: #f8fafc;        /* Off-white text */
+  --color-text-secondary: #94a3b8;      /* Muted text */
+  --color-text-muted: #64748b;          /* Highly dimmed text */
+  
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-glow: rgba(139, 92, 246, 0.15);
+  
+  --font-heading: 'Orbitron', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+  
+  --shadow-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 20px 2px var(--color-accent-primary-glow);
+  
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Reset & Base Elements */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font-family: inherit;
+  background: none;
+  border: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  outline: none;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-primary);
+}
+
+/* Base Layout Container */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Staggered load animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp var(--transition-slow) forwards;
+}

@@ -1,0 +1,267 @@
+/* ----------------------------------------------------
+   NN Arcade Leaderboard Stylesheet
+---------------------------------------------------- */
+
+.leaderboard-layout {
+  padding: 32px;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.leaderboard-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.leaderboard-header h2 {
+  font-size: 2.2rem;
+  color: var(--color-text-primary);
+  text-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+  margin-bottom: 8px;
+}
+
+.leaderboard-header p {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+
+/* Podium Pedestal display for Top 3 */
+.pedestal-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: flex-end;
+  max-width: 750px;
+  margin: 0 auto 48px auto;
+  min-height: 280px;
+}
+
+.pedestal-card {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  transition: all var(--transition-normal);
+}
+
+.pedestal-card:hover {
+  transform: translateY(-5px);
+}
+
+.pedestal-card.rank-1 {
+  height: 300px;
+  order: 2; /* Middle is first place */
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: 0 12px 30px rgba(245, 158, 11, 0.15);
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.04), var(--color-bg-secondary));
+}
+
+.pedestal-card.rank-2 {
+  height: 250px;
+  order: 1; /* Left is second place */
+  border-color: rgba(148, 163, 184, 0.3);
+  box-shadow: 0 8px 24px rgba(148, 163, 184, 0.08);
+}
+
+.pedestal-card.rank-3 {
+  height: 220px;
+  order: 3; /* Right is third place */
+  border-color: rgba(180, 83, 9, 0.3);
+  box-shadow: 0 8px 20px rgba(180, 83, 9, 0.05);
+}
+
+.pedestal-crown {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+}
+
+.pedestal-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  background-color: var(--color-bg-tertiary);
+  border: 2px solid var(--color-border);
+  margin-bottom: 12px;
+}
+
+.pedestal-card.rank-1 .pedestal-avatar { border-color: var(--color-accent-gold); }
+.pedestal-card.rank-2 .pedestal-avatar { border-color: #cbd5e1; }
+.pedestal-card.rank-3 .pedestal-avatar { border-color: #b45309; }
+
+.pedestal-username {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pedestal-score {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-accent-gold);
+}
+
+.pedestal-level {
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+/* Rankings Table styled in retro-neon design */
+.rankings-table-container {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 32px;
+}
+
+.rankings-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.rankings-table th, .rankings-table td {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rankings-table th {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+  background-color: rgba(255, 255, 255, 0.01);
+  text-transform: uppercase;
+}
+
+.rankings-table tr:last-child td {
+  border-bottom: none;
+}
+
+.rankings-table tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+.rankings-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.01);
+}
+
+/* Current user highlight row */
+.rankings-table tbody tr.highlight-row {
+  background-color: rgba(139, 92, 246, 0.04);
+  border-left: 3px solid var(--color-accent-primary);
+}
+
+.rankings-table tbody tr.highlight-row td {
+  border-bottom-color: rgba(139, 92, 246, 0.15);
+}
+
+.rankings-row-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  background-color: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+}
+
+.rankings-username {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.rankings-rank {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.rankings-score-cell {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-accent-gold);
+  font-size: 0.95rem;
+}
+
+/* User standing banner shown at bottom if outside top-20 */
+.leaderboard-footer-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-bg-tertiary);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: var(--radius-md);
+  padding: 16px 24px;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.05);
+}
+
+.footer-stats-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-stats-rank {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--color-accent-secondary);
+  text-shadow: 0 0 10px var(--color-accent-secondary-glow);
+}
+
+.footer-stats-lbl {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+.footer-stats-val {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 768px) {
+  .pedestal-container {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  
+  .pedestal-card.rank-1, .pedestal-card.rank-2, .pedestal-card.rank-3 {
+    height: auto;
+    width: 100%;
+    order: unset !important;
+    padding: 16px;
+  }
+}

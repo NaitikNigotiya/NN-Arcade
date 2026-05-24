@@ -1,0 +1,377 @@
+/* ----------------------------------------------------
+   NN Arcade Game Arena Stylesheet
+---------------------------------------------------- */
+
+.game-layout {
+  padding: 32px;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 700px;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  padding: 16px 24px;
+  border-radius: var(--radius-md);
+  margin-bottom: 24px;
+}
+
+.game-title-area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.game-title-area h2 {
+  font-size: 1.25rem;
+  color: var(--color-text-primary);
+}
+
+.game-live-score {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-accent-secondary);
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.game-live-score strong {
+  font-family: var(--font-mono);
+  color: var(--color-text-primary);
+  font-size: 1.3rem;
+}
+
+.canvas-container {
+  background-color: #050508;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(139, 92, 246, 0.05);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-normal);
+}
+
+.canvas-container.active {
+  border-color: var(--color-accent-primary);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(139, 92, 246, 0.25);
+}
+
+.game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.game-instructions-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  padding: 32px;
+  text-align: center;
+  transition: opacity var(--transition-normal);
+}
+
+.game-instructions-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.game-instructions-overlay h3 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  color: var(--color-accent-secondary);
+}
+
+.game-instructions-overlay p {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+  max-width: 380px;
+  line-height: 1.5;
+}
+
+.keyboard-keys {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.key-badge {
+  background-color: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  border-bottom-width: 3px;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Tic Tac Toe Grid Board Specific Styling */
+.ttt-status {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1/1;
+  margin: 0 auto;
+}
+
+.ttt-cell {
+  background-color: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.ttt-cell:hover:not(.taken) {
+  border-color: var(--color-accent-primary);
+  background-color: rgba(139, 92, 246, 0.05);
+}
+
+.ttt-cell.x {
+  color: var(--color-accent-secondary);
+  text-shadow: 0 0 15px var(--color-accent-secondary-glow);
+}
+
+.ttt-cell.o {
+  color: var(--color-accent-primary);
+  text-shadow: 0 0 15px var(--color-accent-primary-glow);
+}
+
+/* Memory Cards Grid Board Specific Styling */
+.memory-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.memory-stats {
+  display: flex;
+  justify-content: space-around;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  background-color: rgba(255,255,255,0.02);
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  flex-grow: 1;
+  width: 100%;
+}
+
+.memory-card {
+  perspective: 1000px;
+  cursor: pointer;
+  aspect-ratio: 1 / 1;
+}
+
+.memory-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+
+.memory-card.flipped .memory-card-inner {
+  transform: rotateY(180deg);
+  border-color: var(--color-accent-primary);
+}
+
+.memory-card-front, .memory-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+}
+
+.memory-card-front {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-muted);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.memory-card-back {
+  background-color: #16162f;
+  transform: rotateY(180deg);
+  font-size: 2.2rem;
+}
+
+.memory-card.matched .memory-card-inner {
+  border-color: var(--color-accent-xp);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+  animation: cardMatched 0.3s ease;
+}
+
+@keyframes cardMatched {
+  0% { transform: rotateY(180deg) scale(1); }
+  50% { transform: rotateY(180deg) scale(1.1); }
+  100% { transform: rotateY(180deg) scale(1); }
+}
+
+/* Mobile control overlays */
+.game-controls-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 160px;
+  margin-top: 20px;
+}
+
+.control-btn {
+  background-color: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all var(--transition-fast);
+}
+
+.control-btn:active {
+  background-color: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+  transform: scale(0.9);
+}
+
+/* Post-game Reward Modal specific widgets */
+.reward-splash {
+  font-size: 3rem;
+  margin-bottom: 8px;
+}
+
+.reward-title {
+  font-size: 1.5rem;
+  color: var(--color-accent-gold);
+  margin-bottom: 24px;
+}
+
+.reward-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.reward-stat-card {
+  background-color: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.reward-stat-val {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.reward-stat-val.coins {
+  color: var(--color-accent-gold);
+}
+
+.reward-stat-val.xp {
+  color: var(--color-accent-xp);
+}
+
+.reward-stat-lbl {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+.reward-missions-alert {
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--color-accent-xp);
+  text-align: left;
+}
+
+.reward-mission-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

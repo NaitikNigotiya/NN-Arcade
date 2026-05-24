@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NN Arcade | Game Arena</title>
+  <meta name="description" content="Play retro-inspired arcade games, submit high scores securely, and collect coins and XP bonuses.">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="app-container">
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-brand">NN <span>ARCADE</span></div>
+    
+    <nav class="nav-links">
+      <a href="dashboard.html" class="nav-link">🎮 GAMES</a>
+      <a href="leaderboard.html" class="nav-link">🏆 RANKINGS</a>
+      <a href="profile.html" class="nav-link">👤 PROFILE</a>
+    </nav>
+
+    <div class="nav-stats">
+      <!-- Flame Streak display -->
+      <div class="nav-streak">
+        <span>🔥</span> <strong id="nav-streak-val">0</strong>
+      </div>
+      <!-- Gold coin display -->
+      <div class="nav-coins">
+        <span>🪙</span> <span id="nav-coins-val">0</span>
+      </div>
+      <!-- User profile badge -->
+      <div class="nav-user">
+        <div id="nav-avatar" class="nav-avatar-emoji">🦊</div>
+        <div class="nav-user-info">
+          <span id="nav-username" class="nav-username">Player</span>
+          <span id="nav-level" class="nav-level">LVL 1</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main layout arena wrapper -->
+  <main class="game-layout fade-in">
+    
+    <!-- Game control bar (Back button, Score displays) -->
+    <div class="game-header-bar">
+      <div class="game-title-area">
+        <a href="dashboard.html" class="btn btn-secondary" style="padding: 8px 14px;">
+          ◀ DASHBOARD
+        </a>
+        <h2 id="game-title-text">👾 ARCADE GAME</h2>
+      </div>
+
+      <div style="display:flex; gap:20px; align-items:center;">
+        <!-- Live Score Counter -->
+        <div class="game-live-score">
+          🎯 SCORE: <strong id="game-live-score-val">0</strong>
+        </div>
+        <!-- High Score / Record Display -->
+        <div class="game-pb" style="font-size: 0.9rem;">
+          🏆 RECORD: <strong id="game-high-score-val" style="color:var(--color-text-primary); font-family:var(--font-mono); font-size:1.05rem;">0</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Game Canvas Frame -->
+    <div class="canvas-container">
+      
+      <!-- Interactive Template Overlay (Shown before start) -->
+      <div id="game-instructions-overlay" class="game-instructions-overlay">
+        <div id="instructions-emoji" style="font-size: 3.5rem; margin-bottom: 8px;">🎮</div>
+        <h3 id="instructions-title">GAME RULES</h3>
+        <p id="instructions-text">Press Arrow keys or WASD to control and maneuver. Try to get as many points as possible!</p>
+        
+        <div class="keyboard-keys">
+          <span class="key-badge">W / ▲</span>
+          <span class="key-badge">A / ◄</span>
+          <span class="key-badge">S / ▼</span>
+          <span class="key-badge">D / ►</span>
+        </div>
+
+        <button id="game-start-btn" class="btn btn-primary" style="padding: 12px 32px; font-size: 1rem;">
+          START ARCADE GAME
+        </button>
+      </div>
+
+      <!-- Native Canvas Draw target -->
+      <canvas id="game-canvas" class="game-canvas" width="400" height="400"></canvas>
+
+    </div>
+
+    <!-- Mobile Directional Button Pad (Automatically visible for mobile screens) -->
+    <div class="game-controls-pad">
+      <div></div>
+      <button id="m-btn-up" class="control-btn">▲</button>
+      <div></div>
+      
+      <button id="m-btn-left" class="control-btn">◄</button>
+      <button id="m-btn-down" class="control-btn">▼</button>
+      <button id="m-btn-right" class="control-btn">►</button>
+    </div>
+
+  </main>
+
+  <script type="module" src="js/game-runner.js"></script>
+
+</body>
+</html>
